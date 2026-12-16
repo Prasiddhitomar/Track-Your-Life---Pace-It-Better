@@ -51,7 +51,7 @@ const day=k=>S.days[k]||(S.days[k]={food:[],moves:[],study:0,read:0,water:0,task
 const sum=(a,f)=>a.reduce((t,x)=>t+x[f],0);
 const week=()=>{const d=new Date(),n=(d.getDay()+6)%7;return Array.from({length:n+1},(_,i)=>{const x=new Date();x.setDate(x.getDate()-i);return S.days[iso(x)]}).filter(Boolean)};
 let tt;function toast(m){$('toast').textContent=m;$('toast').style.display='block';clearTimeout(tt);tt=setTimeout(()=>$('toast').style.display='none',5000)}
-function party(){for(let i=0;i<30;i++){const p=document.createElement('span');p.className='bit';p.textContent=['🎉','⭐','💚','✨'][i%4];p.style.left=Math.random()*95+'%';p.style.animationDelay=Math.random()*.6+'s';document.body.append(p);setTimeout(()=>p.remove(),2800)}}
+function party(){for(let i=0;i<90;i++){const p=document.createElement('span');p.className='bit';p.textContent=['🎉','🎊','🎈','⭐','💚','✨'][i%6];p.style.left=Math.random()*95+'%';p.style.animationDelay=Math.random()*.6+'s';document.body.append(p);setTimeout(()=>p.remove(),2800)}}
 function cheer(id,m){if(!S.hit[id]){S.hit[id]=1;toast('🎉 '+m);party()}}
 function li(box,text,i,type,done){const l=document.createElement('li'),s=document.createElement(done?'s':'span');s.textContent=text;l.append(s);
 if(type==='tasks'){const b=document.createElement('button');b.textContent=done?'↺':'✓';b.ariaLabel='Toggle done';b.onclick=()=>{const t=day(today()).tasks[i];t.done=!t.done;render()};l.append(b)}
@@ -102,5 +102,16 @@ Object.entries({sl:'sleep',st:'steps',mo:'mood',nt:'note'}).forEach(([id,f])=>$(
 $('gc').onchange=e=>{S.cal=+e.target.value?Math.max(1200,+e.target.value):0;render()};
 $('gg').onchange=e=>{S.goal=Math.max(0,+e.target.value||0);render()};
 $('gm').onchange=e=>{S.min=Math.max(10,+e.target.value||30);render()};
+const FOOD={'Roti / chapati (1)':100,'Plain paratha (1)':200,'Aloo paratha (1)':300,'Cooked rice (1 bowl)':200,'Dal (1 bowl)':180,'Rajma (1 bowl)':220,'Chole (1 bowl)':270,'Paneer sabzi (1 bowl)':300,'Mixed veg sabzi (1 bowl)':150,'Curd (1 bowl)':100,'Idli (1)':60,'Plain dosa (1)':170,'Poha (1 plate)':250,'Upma (1 bowl)':250,'Oats with milk (1 bowl)':220,'Boiled egg (1)':75,'Omelette, 2 eggs (1)':190,'Chicken curry (1 bowl)':280,'Chicken biryani (1 plate)':500,'Bread (1 slice)':75,'Milk (1 glass)':150,'Tea with milk and sugar (1 cup)':90,'Banana (1)':100,'Apple (1)':90,'Salad (1 bowl)':40,'Samosa (1)':260,'Biscuit (1)':40,'Almonds (10)':70};
+const dl=document.createElement('datalist');dl.id='fl';Object.keys(FOOD).forEach(n=>{const o=document.createElement('option');o.value=n;dl.append(o)});document.body.append(dl);
+$('fn').setAttribute('list','fl');$('fn').placeholder='Type or pick a food';
+const q=document.createElement('input');Object.assign(q,{id:'fq',type:'number',min:'0.5',step:'0.5',value:'1',ariaLabel:'Quantity',title:'Quantity'});$('fn').after(q);
+const hint=document.createElement('small');hint.textContent='Pick a food and quantity to estimate calories. These are rough figures; oil and portion size change them, so type the label value if you have it.';$('fn').parentNode.after(hint);
+const calc=()=>{const c=FOOD[$('fn').value];$('fc').value=c&&+q.value>0?Math.round(c*q.value):''};
+$('fn').oninput=calc;q.oninput=calc;
+const QUOTES=['Small steps still move you forward.','You kept a promise to yourself today.','Progress likes patience.','What felt good about that one?','Showing up is the hard part, and you did it.','Be as kind to yourself as you are determined.','One good choice makes the next one easier.','What would you thank yourself for tonight?','Steady beats perfect.','Notice how far you have come.'];
+const score=()=>{const D=day(today());return D.food.length+D.moves.length+D.study+D.read+D.water+D.tasks.filter(t=>t.done).length};
+document.addEventListener('click',e=>{if(!e.target.closest('button'))return;const before=score(),hits=Object.keys(S.hit).length;
+setTimeout(()=>{if(score()<=before)return;const big=Object.keys(S.hit).length>hits?$('toast').textContent+' ':'🎉 ';party();toast(big+QUOTES[Math.floor(Math.random()*QUOTES.length)])},0)},true);
 render();
 </script></body></html>
