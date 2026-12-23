@@ -6,7 +6,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#eef3ef;--card:#fff;--ink:#143a31;--mut:#56706a;--line:#ccdad3;--go:#1f8a65;--sun:#f2b134;color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f201c;--card:#172d27;--ink:#e6f1ec;--mut:#9bb5ac;--line:#2d473f;--go:#46c295;color-scheme:dark}}
+@media(prefers-color-scheme:dark){:root:not([data-theme]){--bg:#0f201c;--card:#172d27;--ink:#e6f1ec;--mut:#9bb5ac;--line:#2d473f;--go:#46c295;color-scheme:dark}}
 :root[data-theme=dark]{--bg:#0f201c;--card:#172d27;--ink:#e6f1ec;--mut:#9bb5ac;--line:#2d473f;--go:#46c295;color-scheme:dark}
 html{scroll-padding-top:env(safe-area-inset-top,0)}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 'Bricolage Grotesque',system-ui,sans-serif}
@@ -23,27 +23,71 @@ button:active{transform:scale(.94)}#glasses{width:100%}#glasses button{backgroun
 section:nth-of-type(n){border-top:6px solid #1f8a65}section:nth-of-type(2){border-top-color:#e8663d}section:nth-of-type(3){border-top-color:#3b7dd8}section:nth-of-type(4){border-top-color:#9457c9}section:nth-of-type(5){border-top-color:#f2b134}section:nth-of-type(6){border-top-color:#d6487e}
 header{background:linear-gradient(100deg,#145c48,#3b5fa8,#8a3f8f);color:#fff;border-radius:14px;padding:16px}header small{color:#fff}select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px}svg{width:100%;height:auto;display:block}
 small{color:var(--mut)}s{color:var(--mut)}
-#toast{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));max-width:460px;margin:auto;background:var(--sun);color:#24190a;padding:14px 18px;border-radius:14px;font-weight:800;display:none}
+[hidden]{display:none!important}
+main{padding-bottom:96px}section{box-shadow:0 2px 8px rgba(20,58,49,.08)}.bar{height:14px}
+section[data-tab]:not(.show){display:none}
+#nav{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;justify-content:space-around;background:var(--card);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}
+#nav button{background:none;border:0;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:0;font-size:.78rem;padding:4px 8px;border-radius:12px;flex:1}
+#nav button span{font-size:1.4rem;line-height:1.2}#nav button.on{color:var(--go);background:var(--bg);font-weight:800}
+#rs{border-top-color:#c0392b}.danger{background:#c0392b;border-color:#c0392b;color:#fff}
+#toast{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom,0px));max-width:460px;margin:auto;background:var(--sun);color:#24190a;padding:14px 18px;border-radius:14px;font-weight:800;display:none}
+
+:root{--bg:#f4f1ea;--ink:#12312e;--mut:#5d6f6b;--line:#d9d4c7;--go:#0e7c72;--sun:#f2a93b}
+@media(prefers-color-scheme:dark){:root:not([data-theme]){--bg:#101a1e;--card:#18262b;--ink:#e8f0ee;--mut:#9fb3ae;--line:#2c4047;--go:#3fc0b0}}
+:root[data-theme=dark]{--bg:#101a1e;--card:#18262b;--ink:#e8f0ee;--mut:#9fb3ae;--line:#2c4047;--go:#3fc0b0}
+section[data-tab=today]{--ac:#0e7c72}section[data-tab=fit]{--ac:#e4694a}section[data-tab=deficit]{--ac:#f2a93b}section[data-tab=focus]{--ac:#4a5fc1}section[data-tab=life]{--ac:#c2527a}section[data-tab=trends]{--ac:#3b8fb8}section[data-tab=settings]{--ac:#6b7b86}
+section[data-tab]{border:1px solid var(--line);border-top:6px solid var(--ac);border-radius:18px;box-shadow:0 6px 18px rgba(18,49,46,.08)}
+h2::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--ac);margin-right:8px}
+h1{font-size:2.2rem}header{background:linear-gradient(120deg,#0e7c72,#3b5fb8 60%,#6a4bb0);border-radius:20px;padding:20px}
+.bar{background:var(--line)}.bar i{background:linear-gradient(90deg,var(--go),#5bd1bf);transition:width .6s}.bar.done i{background:linear-gradient(90deg,var(--sun),#f7cf7a)}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--ac,var(--go));outline-offset:1px}
+textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px;width:100%;margin:4px 0}
+.hb{color:var(--ink);text-align:left;flex:1;font-size:1rem}li .dots{color:var(--ac);letter-spacing:2px;font-size:.8rem}
+#nav{overflow-x:auto;justify-content:flex-start;gap:2px}#nav button{font-size:.68rem;padding:4px 2px;min-width:52px}#nav button span{font-size:1.3rem}
+#nav button.on{color:var(--go)}
+
+:root[data-theme=light]{--bg:#fbf7f2;--card:#fff;--ink:#3a3550;--mut:#756f8c;--line:#eadfe6;--go:#2a8576;--sun:#f6b94c;--h1:#bfe6f2;--h2:#d3c8fb;--h3:#fbcfe0;--hc:#2b2740;color-scheme:light}
+:root[data-theme=blush]{--bg:#fff5f7;--card:#fff;--ink:#4a2c3a;--mut:#85616f;--line:#f3d9e1;--go:#b94a73;--sun:#f6b94c;--h1:#fbc8da;--h2:#fcd9b8;--h3:#dcd0fb;--hc:#4a2c3a;color-scheme:light}
+:root[data-theme=sky]{--bg:#f2f8ff;--card:#fff;--ink:#1f3a5f;--mut:#58708f;--line:#d5e4f5;--go:#2c6cb0;--sun:#f6b94c;--h1:#bfdcff;--h2:#c4ecf5;--h3:#d9cffa;--hc:#1f3a5f;color-scheme:light}
+:root[data-theme=dark]{--bg:#101a1e;--card:#18262b;--ink:#e8f0ee;--mut:#9fb3ae;--line:#2c4047;--go:#3fc0b0;--h1:#145c48;--h2:#2b4a8a;--h3:#4b3a85;--hc:#fff;color-scheme:dark}
+section[data-tab=today]{--ac:#3fb5a3}section[data-tab=fit]{--ac:#f58a6b}section[data-tab=deficit]{--ac:#f6b94c}section[data-tab=focus]{--ac:#7b8cf0}section[data-tab=life]{--ac:#e87aa0}section[data-tab=trends]{--ac:#5eb4dc}section[data-tab=settings]{--ac:#9aa8b4}
+header{background:linear-gradient(120deg,var(--h1),var(--h2),var(--h3));color:var(--hc)}header small{color:var(--hc);opacity:.8}
+section[data-tab]{box-shadow:0 8px 22px rgba(90,70,110,.10)}
+.bar i{background:linear-gradient(90deg,var(--go),#8fd9cc)}
 </style></head><body>
 <main>
 <header><h1>Small wins, every day</h1><div id="date"></div><small id="streak"></small></header>
-<section class="wide"><h2>Today and this week</h2><div id="bars"></div></section>
-<section><h2>Food</h2><div class="row"><input id="fn" placeholder="Meal" aria-label="Meal"><input id="fc" type="number" min="1" placeholder="kcal" aria-label="Calories"><button data-a="food">Add meal</button></div><ul id="foods"></ul>
+<section class="wide" data-tab="today"><h2>Today and this week</h2><div id="bars"></div></section>
+<section data-tab="fit"><h2>Food</h2><div class="row"><input id="fn" placeholder="Meal" aria-label="Meal"><input id="fc" type="number" min="1" placeholder="kcal" aria-label="Calories"><button data-a="food">Add meal</button></div><ul id="foods"></ul>
 <div class="row"><span>Tap your water glasses:</span><div id="glasses"></div><button data-a="close">Finish food log</button></div></section>
-<section><h2>Exercise and activity</h2><small>Suggested week: Mon and Thu strength, Tue and Fri brisk walk or cycling, Sat sport or a long walk, Wed and Sun rest or stretching.</small>
+<section data-tab="fit"><h2>Exercise and activity</h2><small>Suggested week: Mon and Thu strength, Tue and Fri brisk walk or cycling, Sat sport or a long walk, Wed and Sun rest or stretching.</small>
 <div class="row"><input id="mn" placeholder="Activity" aria-label="Activity"><input id="mm" type="number" min="1" placeholder="min" aria-label="Minutes"><button data-a="move">Add activity</button></div><div class="row">Quick add: <button data-q="Walk|30">🚶 Walk 30</button><button data-q="Strength|40">🏋️ Strength 40</button><button data-q="Cycling|30">🚴 Cycle 30</button><button data-q="Yoga|20">🧘 Yoga 20</button></div><ul id="moves"></ul></section>
-<section><h2>Weight</h2><div class="row"><input id="wt" type="number" step="0.1" min="30" placeholder="Today’s kg" aria-label="Weight in kg"><button data-a="weigh">Save weight</button></div><div id="weight"></div></section>
-<section><h2>Study and reading</h2><div class="row"><input id="sm" type="number" min="1" placeholder="Study minutes" aria-label="Study minutes"><button data-a="study">Add study</button></div>
+<section data-tab="fit"><h2>Weight</h2><div class="row"><input id="wt" type="number" step="0.1" min="30" placeholder="Today’s kg" aria-label="Weight in kg"><button data-a="weigh">Save weight</button></div><div id="weight"></div></section>
+<section data-tab="focus"><h2>Study and reading</h2><div class="row"><input id="sm" type="number" min="1" placeholder="Study minutes" aria-label="Study minutes"><button data-a="study">Add study</button></div>
 <div class="row"><button data-s="15">+15 min</button><button data-s="30">+30 min</button><button data-s="60">+1 hour</button></div>
 <div class="row"><button data-a="timer" id="tb">Start 25-minute focus</button><b id="clock"></b></div><div class="row"><button data-a="read">I read today</button></div></section>
-<section class="wide"><h2>Top 3 priorities today</h2><div class="row"><input id="tk" placeholder="One thing that matters" aria-label="Priority"><button data-a="task">Add priority</button></div><ul id="tasks"></ul></section>
-<section><h2>Sleep, steps and mood</h2><div class="row"><input id="sl" type="number" min="0" max="24" step="0.5" placeholder="Sleep hours" aria-label="Sleep hours"><input id="st" type="number" min="0" placeholder="Steps" aria-label="Steps"></div><div class="row"><select id="mo" aria-label="Mood"><option value="">Mood today</option><option>😀 Great</option><option>🙂 Good</option><option>😐 Okay</option><option>😔 Low</option></select></div><div class="row"><input id="nt" placeholder="One good thing from today" aria-label="One good thing"></div></section>
-<section class="wide"><h2>My trends, last 14 days</h2><div id="trends"></div></section>
-<section class="wide"><h2>My targets</h2><div class="row"><label>Daily kcal <input id="gc" type="number" min="1200" placeholder="optional"></label> <label>Weight to lose (kg) <input id="gg" type="number" min="0" placeholder="optional"></label><label>Active minutes <input id="gm" type="number" min="10"></label></div><small>Targets are optional. These are meant for adults: ask a doctor or dietitian before setting a calorie or weight goal, especially if you are pregnant, have a health condition or have had an eating disorder. Data stays in this browser.</small></section>
-</main><div id="toast" role="status"></div>
+<section class="wide" data-tab="focus"><h2>Top 3 priorities today</h2><div class="row"><input id="tk" placeholder="One thing that matters" aria-label="Priority"><button data-a="task">Add priority</button></div><ul id="tasks"></ul></section>
+<section data-tab="today"><h2>Sleep, steps and mood</h2><div class="row"><input id="sl" type="number" min="0" max="24" step="0.5" placeholder="Sleep hours" aria-label="Sleep hours"><input id="st" type="number" min="0" placeholder="Steps" aria-label="Steps"></div><div class="row"><select id="mo" aria-label="Mood"><option value="">Mood today</option><option>😀 Great</option><option>🙂 Good</option><option>😐 Okay</option><option>😔 Low</option></select></div><div class="row"><input id="nt" placeholder="One good thing from today" aria-label="One good thing"></div></section>
+<section class="wide" data-tab="trends"><h2>My trends, last 14 days</h2><div id="trends"></div></section>
+<section class="wide" data-tab="settings"><h2>My targets</h2><div class="row"><label>Daily kcal <input id="gc" type="number" min="1200" placeholder="optional"></label> <label>Weight to lose (kg) <input id="gg" type="number" min="0" placeholder="optional"></label><label>Active minutes <input id="gm" type="number" min="10"></label></div><small>Targets are optional. These are meant for adults: ask a doctor or dietitian before setting a calorie or weight goal, especially if you are pregnant, have a health condition or have had an eating disorder. Data stays in this browser.</small></section>
+<section data-tab="deficit"><h2>Your calorie numbers</h2><small>For adults. The estimate uses the Mifflin-St Jeor formula, which is usually within about 10 percent, so treat it as a starting point.</small>
+<div class="row"><input id="pa" type="number" min="18" placeholder="Age" aria-label="Age"><select id="ps" aria-label="Sex"><option value="m">Male</option><option value="f">Female</option></select></div>
+<div class="row"><input id="ph" type="number" placeholder="Height cm" aria-label="Height in cm"><input id="pw" type="number" step=".1" placeholder="Weight kg" aria-label="Weight in kg"></div>
+<div class="row"><select id="pk" aria-label="Activity level"><option value="1.2">Mostly sitting</option><option value="1.375">Light activity, 1 to 3 days</option><option value="1.55">Moderate, 3 to 5 days</option><option value="1.725">Very active, 6 to 7 days</option></select><button id="pcalc">Calculate</button></div>
+<div class="row"><label>Or type your maintenance <input id="mt" type="number" min="1000" placeholder="kcal"></label></div><div id="dsum"></div></section>
+<section data-tab="deficit"><h2>Choose your pace</h2><div class="row"><button data-d="300">Gentle −300</button><button data-d="500">Steady −500</button><button data-d="700">Faster −700</button></div><small>Roughly 0.27, 0.45 and 0.64 kg a week. Slower is easier to keep up. Targets never go below 1200 kcal here.</small></section>
+<section data-tab="deficit"><h2>This week’s deficit</h2><div id="dweek"></div></section>
+<section data-tab="life"><h2>Daily habits</h2><div class="row"><input id="hn" placeholder="New habit" aria-label="New habit"><button id="hadd">Add habit</button></div><ul id="habits"></ul><small>Tap a habit to tick it today. Dots show the last 7 days. Ideas: stretch, walk after dinner, phone off before bed.</small></section>
+<section data-tab="life"><h2>Today’s plan</h2><div class="row"><input id="pt" type="time" aria-label="Time"><input id="pn" placeholder="What’s planned" aria-label="Plan"><button id="padd">Add to plan</button></div><ul id="plan"></ul></section>
+<section data-tab="life"><h2>Good things this week</h2><ul id="goods"></ul></section>
+<section data-tab="life"><h2>Weekly reflection</h2><small>What went well this week?</small><textarea id="wl" rows="2"></textarea><small>What will I try next week?</small><textarea id="nx" rows="2"></textarea></section>
+<section data-tab="settings"><h2>Colour theme</h2><div class="row"><button data-th="light">🌸 Soft light</button><button data-th="blush">🍑 Blush</button><button data-th="sky">☁️ Sky</button><button data-th="dark">🌙 Dark</button></div></section>
+<section id="rs" data-tab="settings"><h2>Reset</h2><small>Start fresh whenever you like. This cannot be undone.</small><div class="row"><button id="r1">Clear today’s entries</button><button id="r2" class="danger">Erase everything</button></div><div id="rc" class="row" hidden><b id="rq"></b><button id="ry" class="danger">Yes, erase</button><button id="rn">Cancel</button></div></section>
+</main><nav id="nav" aria-label="Pages"><button data-t="today"><span>🏠</span>Today</button><button data-t="fit"><span>🥗</span>Fitness</button><button data-t="deficit"><span>🔥</span>Deficit</button><button data-t="focus"><span>📚</span>Focus</button><button data-t="life"><span>🌿</span>Life</button><button data-t="trends"><span>📈</span>Trends</button><button data-t="settings"><span>⚙️</span>Settings</button></nav>
+<div id="toast" role="status"></div>
 <script>
 const $=i=>document.getElementById(i),KEY='wins-share-v1';
-let S={days:{},w:[],cal:0,goal:0,min:30,hit:{}};
+const fresh=()=>({days:{},w:[],cal:0,goal:0,min:30,hit:{}});let S=fresh();norm();
 try{Object.assign(S,JSON.parse(localStorage.getItem(KEY))||{})}catch(e){}
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const today=()=>iso(new Date());
@@ -62,7 +106,7 @@ return `<p><b>${name}</b> <small>low ${lo}, high ${hi}, latest ${have[have.lengt
 function render(){const k=today(),D=day(k),W=week();
 $('sl').value=D.sleep||'';$('st').value=D.steps||'';$('mo').value=D.mood||'';$('nt').value=D.note||'';
 const P=x=>S.days[x]||{food:[],moves:[]};
-$('trends').innerHTML=chart('Weight (kg)','#9457c9',x=>(S.w.find(w=>w.d===x)||{}).kg)+chart('Calories (kcal)','#e8663d',x=>sum(P(x).food,'c'))+chart('Active minutes','#3b7dd8',x=>sum(P(x).moves,'m'))+chart('Sleep (hours)','#1f8a65',x=>P(x).sleep)+chart('Steps','#d6487e',x=>P(x).steps);
+$('trends').innerHTML=chart('Weight (kg)','#6a4bb0',x=>(S.w.find(w=>w.d===x)||{}).kg)+chart('Calories (kcal)','#e4694a',x=>sum(P(x).food,'c'))+chart('Active minutes','#3b5fb8',x=>sum(P(x).moves,'m'))+chart('Sleep (hours)','#0e7c72',x=>P(x).sleep)+chart('Steps','#f2a93b',x=>P(x).steps);
 const mon=new Date();mon.setDate(mon.getDate()-(mon.getDay()+6)%7);const wk=iso(mon);
 const kcal=sum(D.food,'c'),mins=sum(D.moves,'m'),study=sum(W,'study'),reads=sum(W,'read'),workouts=W.filter(d=>sum(d.moves,'m')>=S.min).length;
 const bars=[...(S.cal?[['Calories eaten',kcal,S.cal,' kcal']]:[]),['Active minutes',mins,S.min,' min'],['Water',D.water,8,' glasses'],['Active days this week',workouts,4,''],['Study this week',+(study/60).toFixed(1),4,' h'],['Reading this week',reads,2,' sessions']];
@@ -110,8 +154,63 @@ const hint=document.createElement('small');hint.textContent='Pick a food and qua
 const calc=()=>{const c=FOOD[$('fn').value];$('fc').value=c&&+q.value>0?Math.round(c*q.value):''};
 $('fn').oninput=calc;q.oninput=calc;
 const QUOTES=['Small steps still move you forward.','You kept a promise to yourself today.','Progress likes patience.','What felt good about that one?','Showing up is the hard part, and you did it.','Be as kind to yourself as you are determined.','One good choice makes the next one easier.','What would you thank yourself for tonight?','Steady beats perfect.','Notice how far you have come.'];
-const score=()=>{const D=day(today());return D.food.length+D.moves.length+D.study+D.read+D.water+D.tasks.filter(t=>t.done).length};
+const score=()=>{const D=day(today());return D.food.length+D.moves.length+D.study+D.read+D.water+D.tasks.filter(t=>t.done).length+habitsDone()+(D.plan||[]).filter(p=>p.d).length};
 document.addEventListener('click',e=>{if(!e.target.closest('button'))return;const before=score(),hits=Object.keys(S.hit).length;
 setTimeout(()=>{if(score()<=before)return;const big=Object.keys(S.hit).length>hits?$('toast').textContent+' ':'🎉 ';party();toast(big+QUOTES[Math.floor(Math.random()*QUOTES.length)])},0)},true);
+function norm(){S.habits=S.habits||[];S.refl=S.refl||{};S.prof=S.prof||{};if(S.maint===undefined)S.maint=('goal' in S)?0:2000}
+norm();
+const G=()=>('goal' in S)?S.goal:10;
+const setv=(id,v)=>{const e=$(id);if(document.activeElement!==e)e.value=v==null?'':v};
+const dkey=n=>{const d=new Date();d.setDate(d.getDate()-n);return iso(d)};
+const mk=()=>{const d=new Date();d.setDate(d.getDate()-(d.getDay()+6)%7);return iso(d)};
+const lab=k=>new Date(k+'T00:00:00').toDateString();
+function habitsDone(){const k=today();return S.habits.filter(h=>h.log[k]).length}
+function streak(h){let n=0,i=h.log[dkey(0)]?0:1;while(h.log[dkey(i)]){n++;i++}return n}
+function el(t,x,c){const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e}
+function renderLife(){const k=today(),D=day(k);D.plan=D.plan||[];
+const hu=$('habits');hu.textContent='';
+S.habits.forEach((h,i)=>{const l=el('li'),b=el('button',(h.log[k]?'✅ ':'⬜ ')+h.n,'hb');b.onclick=()=>{if(h.log[k])delete h.log[k];else h.log[k]=1;render()};
+let d='';for(let j=6;j>=0;j--)d+=h.log[dkey(j)]?'●':'○';const s=streak(h),x=el('button','✕');x.ariaLabel='Remove habit';x.onclick=()=>{S.habits.splice(i,1);render()};
+l.append(b,el('span',d+(s>1?' 🔥'+s:''),'dots'),x);hu.append(l)});
+if(S.habits.length&&habitsDone()===S.habits.length)cheer(k+'h','Every habit ticked today. That is real consistency!');
+const pu=$('plan');pu.textContent='';
+D.plan.map((p,i)=>({p,i})).sort((a,b)=>(a.p.t||'99').localeCompare(b.p.t||'99')).forEach(({p,i})=>{const l=el('li'),b=el('button',(p.d?'✅ ':'⬜ ')+(p.t?p.t+'  ':'')+p.n,'hb');b.onclick=()=>{p.d=!p.d;render()};const x=el('button','✕');x.ariaLabel='Remove';x.onclick=()=>{D.plan.splice(i,1);render()};l.append(b,x);pu.append(l)});
+const gu=$('goods');gu.textContent='';for(let j=0;j<7;j++){const d=S.days[dkey(j)];if(d&&d.note)gu.append(el('li',lab(dkey(j)).slice(0,10)+'  '+(d.mood||'')+'  '+d.note))}
+if(!gu.children.length)gu.append(el('li','Add “one good thing” on the Today page and it shows up here.'));
+const R=S.refl[mk()]||{};setv('wl',R.w);setv('nx',R.n)}
+function renderDef(){const p=S.prof;setv('pa',p.a);setv('ph',p.h);setv('pw',p.w||(S.w.length?S.w[S.w.length-1].kg:''));if(p.s)$('ps').value=p.s;if(p.k)$('pk').value=p.k;setv('mt',S.maint||'');
+const M=S.maint,box=$('dsum');if(!M){box.innerHTML='<p>Enter your details and tap Calculate, or type your maintenance calories.</p>';$('dweek').textContent='';return}
+let h=`<p>Maintenance: <b>${M} kcal</b> a day.</p>`;
+if(S.cal){const d=M-S.cal,wk=d*7/7700;h+=`<p>Your target: <b>${S.cal} kcal</b>, a deficit of <b>${d} kcal</b> a day, about <b>${wk.toFixed(2)} kg</b> a week.</p>`;
+const g=G();if(g>0&&d>0){const lost=S.w.length?S.w[0].kg-S.w[S.w.length-1].kg:0,left=Math.max(0,g-lost),wks=Math.ceil(left/wk),t=new Date();t.setDate(t.getDate()+wks*7);h+=`<p>${left.toFixed(1)} kg to go: roughly <b>${wks} weeks</b>, around ${t.toDateString().slice(4)}. Real progress wobbles, so use this as a guide.</p>`}
+if(d<=0)h+='<p>Your target is at or above maintenance, so weight is unlikely to drop.</p>';
+if(d>0.25*M||S.cal<1200)h+='<p><b>Heads up:</b> that is a large deficit. Bigger cuts are harder to keep up and can cost muscle and energy. A steady pace is usually the better bet, and a doctor or dietitian can tailor it.</p>'}
+else h+='<p>Pick a pace below to set your daily target.</p>';
+box.innerHTML=h;
+let tot=0,n=0,rows='';for(let j=6;j>=0;j--){const d=S.days[dkey(j)],e=d?sum(d.food,'c'):0,L=lab(dkey(j)).slice(0,3);
+if(!e){rows+=`<div><small>${L}: not logged</small></div>`;continue}
+const df=M-e;tot+=df;n++;rows+=`<div>${L}: <b>${df>=0?'−':'+'}${Math.abs(df)} kcal</b> <small>(${e} eaten)</small></div><div class="bar ${df>=0?'done':''}"><i style="width:${Math.min(100,e/M*100)}%"></i></div>`}
+$('dweek').innerHTML=rows+(n?`<p>Across ${n} logged ${n===1?'day':'days'}: <b>${Math.abs(tot)} kcal ${tot>=0?'below':'above'}</b> maintenance, about ${Math.abs(tot/7700).toFixed(2)} kg ${tot>=0?'of body weight':'gained'}. Exercise adds to this, and today may still be in progress.</p>`:'')}
+const applyTh=()=>{document.documentElement.dataset.theme=['light','blush','sky','dark'].includes(S.theme)?S.theme:'light'};const _r=render;render=function(){_r();applyTh();renderLife();renderDef();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+$('hadd').onclick=()=>{const n=$('hn').value.trim();if(!n)return toast('Type a habit first.');if(S.habits.length>=12)return toast('Twelve habits is plenty. Remove one first.');S.habits.push({n,log:{}});$('hn').value='';render()};
+$('padd').onclick=()=>{const n=$('pn').value.trim();if(!n)return toast('Type what you plan to do.');day(today()).plan.push({t:$('pt').value,n,d:false});$('pn').value='';render()};
+$('wl').onchange=e=>{(S.refl[mk()]=S.refl[mk()]||{}).w=e.target.value;render()};
+$('nx').onchange=e=>{(S.refl[mk()]=S.refl[mk()]||{}).n=e.target.value;render()};
+$('mt').onchange=e=>{S.maint=Math.max(0,+e.target.value||0);render()};
+$('pcalc').onclick=()=>{const a=+$('pa').value,h=+$('ph').value,w=+$('pw').value,s=$('ps').value,k=+$('pk').value;if(!(a>=18)||!(h>100)||!(w>30))return toast('Please enter an adult age, height in cm and weight in kg.');
+S.prof={a,s,h,w,k};S.maint=Math.round((10*w+6.25*h-5*a+(s==='m'?5:-161))*k);render()};
+document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{if(!S.maint)return toast('Add your maintenance calories first.');S.cal=Math.max(1200,S.maint-+b.dataset.d);render();toast('Daily target set to '+S.cal+' kcal.')});
+document.querySelectorAll('[data-th]').forEach(b=>b.onclick=()=>{S.theme=b.dataset.th;render()});
 render();
+const TABS=['today','fit','deficit','focus','life','trends','settings'];
+function show(t){if(!TABS.includes(t))t='today';document.querySelectorAll('[data-tab]').forEach(s=>s.classList.toggle('show',s.dataset.tab===t));document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));try{history.replaceState(null,'','#'+t)}catch(e){}scrollTo(0,0)}
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>show(b.dataset.t));
+let pend=null;
+const ask=(w,m)=>{pend=w;$('rq').textContent=m;$('rc').hidden=false};
+$('r1').onclick=()=>ask('day','Clear everything you logged today?');
+$('r2').onclick=()=>ask('all','Erase all entries, weights and targets?');
+$('rn').onclick=()=>{pend=null;$('rc').hidden=true};
+$('ry').onclick=()=>{if(pend==='all'){S=fresh();norm()}else if(pend==='day'){const k=today();delete S.days[k];S.habits.forEach(h=>delete h.log[k]);S.w=S.w.filter(x=>x.d!==k);Object.keys(S.hit).filter(h=>h.startsWith(k)).forEach(h=>delete S.hit[h])}
+pend=null;$('rc').hidden=true;render();toast('Done. A fresh start.')};
+show(location.hash.slice(1));
 </script></body></html>
