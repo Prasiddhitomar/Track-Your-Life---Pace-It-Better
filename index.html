@@ -54,6 +54,24 @@ section[data-tab=today]{--ac:#3fb5a3}section[data-tab=fit]{--ac:#f58a6b}section[
 header{background:linear-gradient(120deg,var(--h1),var(--h2),var(--h3));color:var(--hc)}header small{color:var(--hc);opacity:.8}
 section[data-tab]{box-shadow:0 8px 22px rgba(90,70,110,.10)}
 .bar i{background:linear-gradient(90deg,var(--go),#8fd9cc)}
+
+section[data-tab=swaps]{--ac:#6fbf94}
+#swm{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(40,30,60,.4)}
+#swm div.card{background:var(--card);color:var(--ink);border-radius:20px;padding:22px;max-width:380px;width:100%;box-shadow:0 14px 40px rgba(0,0,0,.25)}
+#swm h3{margin:0 0 8px;font-size:1.3rem}#swm p{margin:6px 0}
+.sec{background:none!important;color:var(--ink)!important;border:1px solid var(--line)!important}
+.swrow{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.swrow span{flex:1;min-width:200px}
+
+section[data-tab=play]{--ac:#f6b94c}
+#hcg .hcbox{max-width:440px;margin:0 auto}
+#hcg .hud{display:flex;justify-content:space-between;gap:6px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:8px 14px;margin:8px 0;font-weight:800}
+#hcg .hud small{display:block;color:var(--mut);font-weight:500;font-size:.72rem}
+#hcg .hcw{position:relative}
+#hcg canvas{width:100%;height:auto;display:block;border-radius:18px;border:1px solid var(--line);touch-action:none}
+#hcov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;border-radius:18px;background:rgba(255,255,255,.86);color:#3a3550}
+:root[data-theme=dark] #hcov{background:rgba(16,26,30,.9);color:#e8f0ee}
+#hcov h3{margin:0 0 6px;font-size:1.5rem}#hcov p{margin:4px 0}
 </style></head><body>
 <main>
 <header><h1>Small wins, every day</h1><div id="date"></div><small id="streak"></small></header>
@@ -82,8 +100,14 @@ section[data-tab]{box-shadow:0 8px 22px rgba(90,70,110,.10)}
 <section data-tab="life"><h2>Good things this week</h2><ul id="goods"></ul></section>
 <section data-tab="life"><h2>Weekly reflection</h2><small>What went well this week?</small><textarea id="wl" rows="2"></textarea><small>What will I try next week?</small><textarea id="nx" rows="2"></textarea></section>
 <section data-tab="settings"><h2>Colour theme</h2><div class="row"><button data-th="light">🌸 Soft light</button><button data-th="blush">🍑 Blush</button><button data-th="sky">☁️ Sky</button><button data-th="dark">🌙 Dark</button></div></section>
+<section data-tab="swaps"><h2>Lighter swaps</h2><small>Friendly ideas, never rules. Pick a swap whenever it feels right, and enjoy your favourites too. Calories are rough estimates for one serving.</small><div id="swl"></div><div id="gl"></div></section>
+<section data-tab="settings"><h2>Swap suggestions</h2><label><input type="checkbox" id="sw"> Show a friendly swap pop-up for calorie-dense foods</label></section>
+<section data-tab="play" id="hcg"><h2>Healthy Catch 🧺</h2><div class="hcbox"><small>Catch healthy foods, dodge junk. Slide your finger, move the mouse or use the arrow keys.</small>
+<div class="hud"><div><small>Score</small><span id="hcsc">0</span></div><div><small>Level</small><span id="hclv">1</span></div><div><small>Combo</small><span id="hccb">x1</span></div><div><small>Best</small><span id="hchi">0</span></div><div><small>Lives</small><span id="hcli">❤️❤️❤️</span></div></div>
+<div class="hcw"><canvas id="hcc" width="360" height="520" aria-label="Game area"></canvas><div id="hcov"><h3 id="hcot">Ready to play?</h3><p id="hcom">Healthy food scores. Junk costs a life. 💧 gives a life back.</p><button id="hcgo">Start game</button></div></div>
+<small>Five healthy catches in a row raise your combo. The game pauses when you leave this page.</small></div></section>
 <section id="rs" data-tab="settings"><h2>Reset</h2><small>Start fresh whenever you like. This cannot be undone.</small><div class="row"><button id="r1">Clear today’s entries</button><button id="r2" class="danger">Erase everything</button></div><div id="rc" class="row" hidden><b id="rq"></b><button id="ry" class="danger">Yes, erase</button><button id="rn">Cancel</button></div></section>
-</main><nav id="nav" aria-label="Pages"><button data-t="today"><span>🏠</span>Today</button><button data-t="fit"><span>🥗</span>Fitness</button><button data-t="deficit"><span>🔥</span>Deficit</button><button data-t="focus"><span>📚</span>Focus</button><button data-t="life"><span>🌿</span>Life</button><button data-t="trends"><span>📈</span>Trends</button><button data-t="settings"><span>⚙️</span>Settings</button></nav>
+</main><nav id="nav" aria-label="Pages"><button data-t="today"><span>🏠</span>Today</button><button data-t="fit"><span>🥗</span>Fitness</button><button data-t="swaps"><span>🌱</span>Swaps</button><button data-t="deficit"><span>🔥</span>Deficit</button><button data-t="focus"><span>📚</span>Focus</button><button data-t="life"><span>🌿</span>Life</button><button data-t="play"><span>🧺</span>Play</button><button data-t="trends"><span>📈</span>Trends</button><button data-t="settings"><span>⚙️</span>Settings</button></nav>
 <div id="toast" role="status"></div>
 <script>
 const $=i=>document.getElementById(i),KEY='wins-share-v1';
@@ -201,8 +225,53 @@ $('pcalc').onclick=()=>{const a=+$('pa').value,h=+$('ph').value,w=+$('pw').value
 S.prof={a,s,h,w,k};S.maint=Math.round((10*w+6.25*h-5*a+(s==='m'?5:-161))*k);render()};
 document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{if(!S.maint)return toast('Add your maintenance calories first.');S.cal=Math.max(1200,S.maint-+b.dataset.d);render();toast('Daily target set to '+S.cal+' kcal.')});
 document.querySelectorAll('[data-th]').forEach(b=>b.onclick=()=>{S.theme=b.dataset.th;render()});
+Object.assign(FOOD,{'Burger (1)':300,'French fries (1 medium)':365,'Pizza slice (1)':285,'Cold drink (1 can)':140,'Jalebi (2 pieces)':300,'Cake or pastry (1 slice)':350,'Chips (1 small packet)':160});
+Object.keys(FOOD).forEach(n=>{if(![...dl.children].some(o=>o.value===n)){const o=document.createElement('option');o.value=n;dl.append(o)}});
+const SWAP={'Samosa (1)':{n:'Roasted chana (1 small bowl)',c:120},'Aloo paratha (1)':{n:'Roti / chapati (1)',c:100},'Plain paratha (1)':{n:'Roti / chapati (1)',c:100},'Chicken biryani (1 plate)':{n:'Chicken curry (1 bowl) with salad',c:320},'Burger (1)':{n:'Grilled veg sandwich (1)',c:200},'French fries (1 medium)':{n:'Baked sweet potato (1 small)',c:110},'Pizza slice (1)':{n:'Veg roti wrap (1)',c:180},'Cold drink (1 can)':{n:'Nimbu pani without sugar (1 glass)',c:15},'Jalebi (2 pieces)':{n:'Fruit bowl (1)',c:90},'Cake or pastry (1 slice)':{n:'Banana with a few almonds (1)',c:140},'Chips (1 small packet)':{n:'Roasted makhana (1 bowl)',c:90}};
+function closeSwap(){const m=$('swm');if(m)m.remove()}
+function showSwap(name,q,idx){closeSwap();const a=SWAP[name],was=Math.round(FOOD[name]*q),now=Math.round(a.c*q),m=el('div',null);m.id='swm';m.setAttribute('role','dialog');m.setAttribute('aria-label','Lighter swap');
+const c=el('div',null,'card');c.append(el('h3','Fancy a lighter swap? 🌱'),el('p','Instead of '+name+' (about '+was+' kcal), you could have '+a.n+' (about '+now+' kcal). That saves roughly '+(was-now)+' kcal.'));
+const r=el('div',null,'row'),y=el('button','Swap it'),k=el('button','Keep it, enjoy','sec'),s=el('button','See all swaps','sec');
+y.onclick=()=>{const D=day(today());if(D.food[idx]){D.food[idx]={n:a.n,c:now};toast('Swapped. Nice choice! 🌱')}closeSwap();render()};
+k.onclick=closeSwap;s.onclick=()=>{closeSwap();show('swaps')};r.append(y,k,s);c.append(r);m.append(c);m.onclick=e=>{if(e.target===m)closeSwap()};document.body.append(m);y.focus()}
+addEventListener('keydown',e=>{if(e.key==='Escape')closeSwap()});
+const _f=acts.food;acts.food=D=>{const n=$('fn').value.trim(),q=+$('fq').value||1,b=D.food.length;_f(D);if(D.food.length>b&&SWAP[n]&&!S.swapOff)showSwap(n,q,D.food.length-1)};
+(function(){const L=$('swl');Object.keys(SWAP).forEach(n=>{const a=SWAP[n],r=el('div',null,'swrow'),t=el('span',n+' (about '+FOOD[n]+' kcal)  →  '+a.n+' (about '+a.c+' kcal), saves about '+(FOOD[n]-a.c)),b=el('button','Log the swap');b.onclick=()=>{day(today()).food.push({n:a.n,c:a.c});toast('Logged '+a.n+'. 🌱');render()};r.append(t,b);L.append(r)});
+{const g=el('p'),b=el('button','Take a break: play Healthy Catch 🧺');b.onclick=()=>show('play');g.append(b);$('gl').append(g)}})();
+$('sw').onchange=e=>{S.swapOff=!e.target.checked;render()};
+const _r2=render;render=function(){_r2();$('sw').checked=!S.swapOff};
+(function(){
+const g=i=>document.getElementById(i),cv=g('hcc'),ctx=cv.getContext('2d'),W=360,H=520;
+const GOOD=['🍎','🥦','🥕','🍌','🥗','🍓','🥑','🍊'],JUNK=['🍔','🍟','🍩','🍕','🥤','🍰'];
+const QUOTES=['Small choices add up. Nice run!','You caught the good stuff. Try for more tomorrow!','Practice makes it easier. Go again!','Every healthy pick counts.','Steady beats perfect.','Your reflexes are as sharp as your habits.'];
+let items=[],bx=W/2,score=0,lives=3,level=1,combo=1,streak=0,run=false,paused=false,last=0,spawn=0,keys={};
+const best=()=>S.hc||0;
+function hud(){g('hcsc').textContent=score;g('hclv').textContent=level;g('hccb').textContent='x'+combo;g('hcli').textContent=lives>0?'❤️'.repeat(lives):'💔'}
+function reset(){items=[];bx=W/2;score=0;lives=3;level=1;combo=1;streak=0;spawn=0;hud()}
+function add(){const r=Math.random(),w=r<.05?{e:'💧',k:'w'}:r<.62?{e:GOOD[Math.floor(Math.random()*GOOD.length)],k:'g'}:{e:JUNK[Math.floor(Math.random()*JUNK.length)],k:'j'};items.push({x:26+Math.random()*(W-52),y:-20,v:(110+level*22)*(.85+Math.random()*.4),...w})}
+function end(){run=false;paused=false;const nb=score>best();if(nb){S.hc=score;render()}
+g('hcot').textContent=nb&&score>0?'🎉 New best: '+score:'Game over: '+score;g('hcom').textContent=QUOTES[Math.floor(Math.random()*QUOTES.length)];g('hcgo').textContent='Play again';g('hcov').style.display='flex'}
+function draw(){const dk=document.documentElement.dataset.theme==='dark',gr=ctx.createLinearGradient(0,0,0,H);gr.addColorStop(0,dk?'#1c3a44':'#d8f0fa');gr.addColorStop(1,dk?'#2b2444':'#fde7ef');ctx.fillStyle=gr;ctx.fillRect(0,0,W,H);ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='30px serif';for(const it of items)ctx.fillText(it.e,it.x,it.y);ctx.font='46px serif';ctx.fillText('🧺',bx,H-40)}
+function step(t){if(!run)return;const dt=Math.min(.05,(t-last)/1000);last=t;
+if(keys.ArrowLeft||keys.a)bx-=320*dt;if(keys.ArrowRight||keys.d)bx+=320*dt;bx=Math.max(34,Math.min(W-34,bx));
+spawn-=dt;if(spawn<=0){add();spawn=Math.max(.35,1-level*.08)*(.8+Math.random()*.5)}
+for(const it of items)it.y+=it.v*dt;const by=H-46;
+items=items.filter(it=>{if(it.y>by-14&&it.y<by+22&&Math.abs(it.x-bx)<42){
+if(it.k==='g'){streak++;combo=1+Math.floor(streak/5);score+=10*combo;const nl=1+Math.floor(score/120);if(nl>level)level=nl}
+else if(it.k==='w'){if(lives<5)lives++;score+=15}
+else{lives--;streak=0;combo=1;try{navigator.vibrate&&navigator.vibrate(60)}catch(e){}}
+hud();if(lives<=0)end();return false}return it.y<H+30});
+draw();requestAnimationFrame(step)}
+g('hcgo').onclick=()=>{g('hcov').style.display='none';if(paused){paused=false}else reset();run=true;last=performance.now();requestAnimationFrame(step)};
+window.hcPause=()=>{if(run){run=false;paused=true;g('hcot').textContent='Paused';g('hcom').textContent='Your game is waiting for you.';g('hcgo').textContent='Resume';g('hcov').style.display='flex'}};
+function move(e){const r=cv.getBoundingClientRect();bx=Math.max(34,Math.min(W-34,(e.clientX-r.left)/r.width*W))}
+cv.addEventListener('pointermove',move);cv.addEventListener('pointerdown',move);
+addEventListener('keydown',e=>{if(!run)return;keys[e.key]=true;if(e.key.startsWith('Arrow'))e.preventDefault()});addEventListener('keyup',e=>keys[e.key]=false);
+const _r3=render;render=function(){_r3();g('hchi').textContent=best()};
+g('hchi').textContent=best();draw()})();
+const _sh=show;show=function(t){_sh(t);if(t!=='play'&&window.hcPause)window.hcPause()};
 render();
-const TABS=['today','fit','deficit','focus','life','trends','settings'];
+const TABS=['today','fit','swaps','deficit','focus','life','play','trends','settings'];
 function show(t){if(!TABS.includes(t))t='today';document.querySelectorAll('[data-tab]').forEach(s=>s.classList.toggle('show',s.dataset.tab===t));document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));try{history.replaceState(null,'','#'+t)}catch(e){}scrollTo(0,0)}
 document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>show(b.dataset.t));
 let pend=null;
